@@ -1,0 +1,94 @@
+version: 2
+
+models:
+  - name: dim_calendar
+    description: Calendar dimension table for time-intelligence and H1/H2 period analysis.
+    columns:
+      - name: date_key
+        tests: [unique, not_null]
+      - name: full_date
+        tests: [unique, not_null]
+
+  - name: dim_channels
+    description: Conformed marketing channel dimension covering paid (CHAN-01 to CHAN-03) and organic/direct/other (CHAN-04 to CHAN-06) channels.
+    columns:
+      - name: channel_id
+        tests: [unique, not_null]
+
+  - name: dim_products
+    description: Product catalog dimension with unit cost and retail pricing for COGS and margin calculations.
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
+      - name: sku
+        tests: [unique, not_null]
+
+  - name: dim_customers
+    description: Customer dimension with deterministic CUST-00001 keys and lifetime metrics; PII email hash excluded at mart boundary.
+    columns:
+      - name: customer_key
+        tests: [unique, not_null]
+      - name: first_observed_order_date
+        tests: [not_null]
+
+  - name: fact_sales_line_items
+    description: Shopify order line-item fact table joined to customer surrogate keys and product SKUs.
+    columns:
+      - name: sales_line_item_key
+        tests: [unique, not_null]
+      - name: order_id
+        tests: [not_null]
+      - name: date_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_calendar')
+              field: date_key
+      - name: customer_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_key
+      - name: sku
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_products')
+              field: sku
+
+  - name: fact_marketing_performance
+    description: Daily paid media ad performance across Meta, Google, and TikTok.
+    columns:
+      - name: marketing_performance_key
+        tests: [unique, not_null]
+      - name: date_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_calendar')
+              field: date_key
+      - name: channel_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_channels')
+              field: channel_id
+
+  - name: fact_web_traffic
+    description: Daily GA4 web session and add-to-cart funnel fact table by channel and device category.
+    columns:
+      - name: web_traffic_key
+        tests: [unique, not_null]
+      - name: date_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_calendar')
+              field: date_key
+      - name: channel_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_channels')
+              field: channel_id
