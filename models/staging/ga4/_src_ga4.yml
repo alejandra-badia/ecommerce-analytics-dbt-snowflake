@@ -1,0 +1,32 @@
+version: 2
+
+sources:
+  - name: ga4
+    description: ""
+    database: apex_raw
+    tables:
+      - name: ga4_web_traffic
+        description: ""
+        columns:
+          - name: event_date
+            data_type: number
+            description: ""
+          - name: sessionsourcemedium
+            data_type: varchar
+            description: ""
+          - name: sessiondefaultchannelgroup
+            data_type: varchar
+            description: ""
+          - name: devicecategory
+            data_type: varchar
+            description: ""
+          - name: sessions
+            data_type: number
+            description: ""
+          - name: totalusers
+            data_type: number
+            description: ""
+          - name: addtocarts
+            data_type: number
+            description: ""
+

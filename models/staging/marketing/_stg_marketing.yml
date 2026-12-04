@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_marketing__meta_ads
+    description: Standardized daily Meta (Facebook/Instagram) ad performance mapped to CHAN-01.
+    columns:
+      - name: date_key
+        tests: [not_null]
+      - name: channel_key
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['CHAN-01']
+      - name: spend_usd
+        tests: [not_null]
+      - name: platform_reported_revenue
+        tests: [not_null]
+
+  - name: stg_marketing__google_ads
+    description: Standardized daily Google Ads performance mapped to CHAN-02.
+    columns:
+      - name: date_key
+        tests: [not_null]
+      - name: channel_key
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['CHAN-02']
+      - name: spend_usd
+        tests: [not_null]
+      - name: platform_reported_revenue
+        tests: [not_null]
+
+  - name: stg_marketing__tiktok_ads
+    description: Standardized daily TikTok Ads performance mapped to CHAN-03.
+    columns:
+      - name: date_key
+        tests: [not_null]
+      - name: channel_key
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['CHAN-03']
+      - name: spend_usd
+        tests: [not_null]
+      - name: platform_reported_revenue
+        tests: [not_null]

@@ -1,0 +1,56 @@
+version: 2
+
+sources:
+  - name: shopify
+    description: ""
+    database: apex_raw
+    tables:
+      - name: shopify_orders
+        description: ""
+        columns:
+          - name: name
+            data_type: varchar
+            description: ""
+          - name: created_at
+            data_type: timestamp_ntz
+            description: ""
+          - name: email
+            data_type: varchar
+            description: ""
+          - name: financial_status
+            data_type: varchar
+            description: ""
+          - name: fulfillment_status
+            data_type: varchar
+            description: ""
+          - name: currency
+            data_type: varchar
+            description: ""
+          - name: subtotal
+            data_type: number
+            description: ""
+          - name: discount_code
+            data_type: varchar
+            description: ""
+          - name: discount_amount
+            data_type: number
+            description: ""
+          - name: lineitem_quantity
+            data_type: number
+            description: ""
+          - name: lineitem_name
+            data_type: varchar
+            description: ""
+          - name: lineitem_price
+            data_type: number
+            description: ""
+          - name: lineitem_sku
+            data_type: varchar
+            description: ""
+          - name: billing_country
+            data_type: varchar
+            description: ""
+          - name: billing_province
+            data_type: varchar
+            description: ""
+
