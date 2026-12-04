@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: int_channels__combined
+    description: Combined 6-channel lookup combining paid channels (CHAN-01 to CHAN-03) and organic/direct/other seed channels (CHAN-04 to CHAN-06).
+    columns:
+      - name: channel_id
+        tests: [unique, not_null]
+
+  - name: int_marketing__all_channels
+    description: Unified daily paid ad performance across Meta, Google, and TikTok.
+    columns:
+      - name: date_key
+        tests: [not_null]
+      - name: channel_key
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['CHAN-01', 'CHAN-02', 'CHAN-03']
+      - name: spend_usd
+        tests: [not_null]
+
+  - name: int_customers__history
+    description: Customer-grain lifetime metrics and deterministic CUST-00001 surrogate keys mapped to hashed emails.
+    columns:
+      - name: customer_key
+        tests: [unique, not_null]
+      - name: encoded_customer_email
+        tests: [unique, not_null]
+      - name: first_observed_order_date
+        tests: [not_null]
+      - name: total_observed_lifetime_spend
+        tests: [not_null]
+      - name: total_observed_lifetime_orders
+        tests: [not_null]
