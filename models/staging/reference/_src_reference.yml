@@ -1,0 +1,88 @@
+version: 2
+
+sources:
+  - name: reference
+    description: ""
+    database: apex_raw
+    tables:
+      - name: calendar
+        description: ""
+        columns:
+          - name: date_key
+            data_type: number
+            description: ""
+          - name: full_date
+            data_type: date
+            description: ""
+          - name: day_of_week
+            data_type: number
+            description: ""
+          - name: day_name
+            data_type: varchar
+            description: ""
+          - name: week_of_year
+            data_type: number
+            description: ""
+          - name: month_number
+            data_type: number
+            description: ""
+          - name: month_name
+            data_type: varchar
+            description: ""
+          - name: quarter
+            data_type: varchar
+            description: ""
+          - name: fiscal_year
+            data_type: number
+            description: ""
+          - name: is_weekend
+            data_type: boolean
+            description: ""
+
+      - name: channels
+        description: ""
+        columns:
+          - name: channel_id
+            data_type: varchar
+            description: ""
+          - name: channel_name
+            data_type: varchar
+            description: ""
+          - name: channel_group
+            data_type: varchar
+            description: ""
+          - name: attribution_type
+            data_type: varchar
+            description: ""
+          - name: primary_platform_owner
+            data_type: varchar
+            description: ""
+
+      - name: products
+        description: ""
+        columns:
+          - name: product_id
+            data_type: varchar
+            description: ""
+          - name: sku
+            data_type: varchar
+            description: ""
+          - name: product_name
+            data_type: varchar
+            description: ""
+          - name: category
+            data_type: varchar
+            description: ""
+          - name: subcategory
+            data_type: varchar
+            description: ""
+          - name: unit_cost
+            data_type: number
+            description: ""
+          - name: retail_price
+            data_type: number
+            description: ""
+          - name: is_active
+            data_type: boolean
+            description: ""
+

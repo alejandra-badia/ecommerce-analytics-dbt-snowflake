@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: stg_shopify__orders
+    description: Cleaned Shopify line-item order records with SHA-256 hashed customer email and standardized date keys.
+    columns:
+      - name: order_id
+        description: Shopify order identifier (e.g., #1001).
+        tests:
+          - not_null
+      - name: full_date
+        description: Order creation date.
+        tests:
+          - not_null
+      - name: date_key
+        description: Integer date key in YYYYMMDD format.
+        tests:
+          - not_null
+      - name: encoded_customer_email
+        description: SHA-256 hash of lowercased, trimmed customer email for PII compliance.
+        tests:
+          - not_null
+      - name: financial_status
+        description: Payment status of the order.
+        tests:
+          - not_null
+      - name: gross_amount
+        description: Line-item gross subtotal before discounts.
+        tests:
+          - not_null
+      - name: discount_amount
+        description: Discount amount applied to the line item.
+        tests:
+          - not_null
+      - name: quantity
+        description: Number of units purchased on the line item.
+        tests:
+          - not_null
+      - name: sku
+        description: Product SKU joining to dim_products.
+        tests:
+          - not_null

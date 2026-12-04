@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_reference__calendar
+    description: Cleaned calendar dimension spine.
+    columns:
+      - name: date_key
+        tests: [unique, not_null]
+      - name: full_date
+        tests: [unique, not_null]
+
+  - name: stg_reference__channels
+    description: Paid marketing channels lookup (CHAN-01 through CHAN-03).
+    columns:
+      - name: channel_id
+        tests: [unique, not_null]
+
+  - name: stg_reference__products
+    description: Master product catalog with unit cost and retail price.
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
+      - name: sku
+        tests: [unique, not_null]
+      - name: unit_cost
+        tests: [not_null]
+      - name: retail_price
+        tests: [not_null]

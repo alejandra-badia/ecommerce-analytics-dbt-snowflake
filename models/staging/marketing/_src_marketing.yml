@@ -1,0 +1,118 @@
+version: 2
+
+sources:
+  - name: marketing
+    description: ""
+    database: apex_raw
+    tables:
+      - name: google_ads
+        description: ""
+        columns:
+          - name: date
+            data_type: date
+            description: ""
+          - name: campaign_id
+            data_type: varchar
+            description: ""
+          - name: campaign
+            data_type: varchar
+            description: ""
+          - name: ad_group_id
+            data_type: varchar
+            description: ""
+          - name: ad_group
+            data_type: varchar
+            description: ""
+          - name: ad_id
+            data_type: varchar
+            description: ""
+          - name: ad_description
+            data_type: varchar
+            description: ""
+          - name: cost
+            data_type: number
+            description: ""
+          - name: impressions
+            data_type: number
+            description: ""
+          - name: clicks
+            data_type: number
+            description: ""
+          - name: total_conv_value
+            data_type: number
+            description: ""
+
+      - name: meta_ads
+        description: ""
+        columns:
+          - name: day
+            data_type: date
+            description: ""
+          - name: campaign_id
+            data_type: varchar
+            description: ""
+          - name: campaign_name
+            data_type: varchar
+            description: ""
+          - name: ad_set_id
+            data_type: varchar
+            description: ""
+          - name: ad_set_name
+            data_type: varchar
+            description: ""
+          - name: ad_id
+            data_type: varchar
+            description: ""
+          - name: ad_name
+            data_type: varchar
+            description: ""
+          - name: amount_spent_usd
+            data_type: varchar
+            description: ""
+          - name: impressions
+            data_type: number
+            description: ""
+          - name: link_clicks
+            data_type: number
+            description: ""
+          - name: purchases_conversion_value
+            data_type: number
+            description: ""
+
+      - name: tiktok_ads
+        description: ""
+        columns:
+          - name: stat_time
+            data_type: timestamp_ntz
+            description: ""
+          - name: campaign_id
+            data_type: varchar
+            description: ""
+          - name: campaign_name
+            data_type: varchar
+            description: ""
+          - name: adgroup_id
+            data_type: varchar
+            description: ""
+          - name: adgroup_name
+            data_type: varchar
+            description: ""
+          - name: ad_id
+            data_type: varchar
+            description: ""
+          - name: ad_name
+            data_type: varchar
+            description: ""
+          - name: cost_usd
+            data_type: number
+            description: ""
+          - name: impressions
+            data_type: number
+            description: ""
+          - name: clicks
+            data_type: number
+            description: ""
+          - name: gross_revenue_reported
+            data_type: number
+            description: ""
+
