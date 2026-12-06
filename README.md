@@ -1,6 +1,6 @@
 # Apex Gear — E-Commerce & Marketing Analytics Engineering Pipeline (dbt + Snowflake)
 
-End-to-end migration of an executive Power BI e-commerce and paid-media reporting engine into a governed, modular **Kimball dimensional warehouse** built with **dbt Core (v1.13)** and **Snowflake**.
+End-to-end migration of an executive Power BI e-commerce and paid-media reporting engine into a governed, modular **Kimball dimensional warehouse** built with **dbt Core (v1.13)** and **Snowflake**, and connected in **Import Mode** to the existing **Power BI** executive reporting suite with zero visual or DAX regressions.
 
 ---
 
@@ -35,7 +35,7 @@ Every `dbt build` executes **90 generic schema tests** (`unique`, `not_null`, `a
 
 ---
 
-## Power BI $\leftrightarrow$ Snowflake Reconciliation
+## Warehouse-to-BI KPI Reconciliation
 
 Cross-mart reconciliation (`analyses/reconcile_powerbi_kpis.sql`) verified exact numeric parity between the migrated Snowflake warehouse and legacy Power BI DAX KPIs—and uncovered an upstream schema-inference bug in Power Query (`{"Discount Amount", Int64.Type}`) that had rounded fractional discounts to whole dollars (`$36,004.00` vs. true `$35,995.21`):
 
@@ -49,6 +49,16 @@ Cross-mart reconciliation (`analyses/reconcile_powerbi_kpis.sql`) verified exact
 | **Total Ad Spend** | `$902,768.26` | `$902,768.26` | Exact parity across Meta, Google, and TikTok. |
 | **Total GA4 Sessions** | `1,764,813` | `1,764,813` | Exact parity across all 6 channels. |
 | **Active Customers** | `900` | `900` | Exact parity (`CUST-00001`–`CUST-00900`). |
+
+---
+
+## Power BI Migration & Zero-Regression Report Parity
+
+Rather than rebuilding the reporting layer from scratch, the existing .pbix semantic model was re-pointed directly to APEX_ANALYTICS.DEV_MARTS via the native Snowflake connector in Import Mode (using Table.TransformColumnNames(..., Text.Lower) at the Power Query boundary to preserve lowercase schema contracts).
+
+Zero Visual or DAX Rework: Swapping the Power Query source layer retired all legacy CSV ingestion and Power Query transformation steps while keeping 100% of existing star/galaxy relationships, DAX measures, slicers, and executive report pages intact.
+
+Offline Snapshot Resilience: Loading DEV_MARTS in Import Mode caches the complete dimensional model inside the .pbix VertiPaq engine, keeping all interactive pages fully functional offline.
 
 ---
 
