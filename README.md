@@ -8,8 +8,10 @@ End-to-end migration of an executive Power BI e-commerce and paid-media reportin
 
 The pipeline ingests raw Shopify orders, multi-platform paid ad performance (Meta Ads, Google Ads, TikTok Ads), Google Analytics 4 (GA4) funnel telemetry, and reference dimensions from APEX_RAW into layered schemas in APEX_ANALYTICS:
 
-1. **Raw Layer (APEX_RAW):** Source-declared tables (shopify, marketing, ga4, eference) governed by explicit source freshness and schema contracts (_src_*.yml).
-2. **Staging Layer (DEV — Views):** 8 source-aligned models (stg_*) enforcing clean naming, currency parsing (egexp_replace + 	ry_to_number(..., 18, 2)), date-key casting (YYYYMMDD), deterministic channel mapping (CHAN-01–CHAN-06), and SHA-256 email hashing.
+1. **Raw Layer (APEX_RAW):** Source-declared tables (shopify, marketing, ga4, 
+eference) governed by explicit source freshness and schema contracts (_src_*.yml).
+2. **Staging Layer (DEV — Views):** 8 source-aligned models (stg_*) enforcing clean naming, currency parsing (
+egexp_replace + 	ry_to_number(..., 18, 2)), date-key casting (YYYYMMDD), deterministic channel mapping (CHAN-01–CHAN-06), and SHA-256 email hashing.
 3. **Seed & Intermediate Layer (DEV — Views):**
    * dditional_channels (dbt Seed): Version-controlled lookup for non-paid channels (CHAN-04 Google Organic, CHAN-05 Direct, CHAN-06 Other/Referral).
    * int_channels__combined: Conformed 6-channel master lookup unioning paid and organic/direct channels.
@@ -24,17 +26,18 @@ The pipeline ingests raw Shopify orders, multi-platform paid ad performance (Met
 ## Data Quality & Testing Suite (95 Automated Checks)
 
 Every dbt build executes **90 generic schema tests** (unique, 
-ot_null, ccepted_values, and cross-table elationships foreign keys) plus **5 custom business-logic singular tests** (	ests/):
+ot_null, ccepted_values, and cross-table 
+elationships foreign keys) plus **5 custom business-logic singular tests** (	ests/):
 
 | Test File | Business Invariant Enforced |
 | :--- | :--- |
-| ssert_fact_sales_net_amount_math.sql | Verifies 
+| _fact_sales_net_amount_math.sql | Verifies 
 et_amount = round(gross_amount - discount_amount, 2), 
 et_amount >= 0, and quantity > 0. |
-| ssert_no_negative_marketing_metrics.sql | Enforces non-negative ad spend, impressions, and clicks, plus clicks <= impressions. |
-| ssert_ga4_funnel_consistency.sql | Enforces non-negative sessions/users and tc <= sessions. |
-| ssert_dim_customers_pii_isolated.sql | Queries INFORMATION_SCHEMA.COLUMNS to verify email and encoded_customer_email never leak into dim_customers. |
-| ssert_customer_ltv_reconciles.sql | Reconciles dim_customers lifetime spend and order counts 1:1 against act_sales_line_items. |
+| _no_negative_marketing_metrics.sql | Enforces non-negative ad spend, impressions, and clicks, plus clicks <= impressions. |
+| _ga4_funnel_consistency.sql | Enforces non-negative sessions/users and tc <= sessions. |
+| _dim_customers_pii_isolated.sql | Queries INFORMATION_SCHEMA.COLUMNS to verify email and encoded_customer_email never leak into dim_customers. |
+| _customer_ltv_reconciles.sql | Reconciles dim_customers lifetime spend and order counts 1:1 against act_sales_line_items. |
 
 ---
 
@@ -82,8 +85,10 @@ End-to-end migration of an executive Power BI e-commerce and paid-media reportin
 
 The pipeline ingests raw Shopify orders, multi-platform paid ad performance (Meta Ads, Google Ads, TikTok Ads), Google Analytics 4 (GA4) funnel telemetry, and reference dimensions from APEX_RAW into layered schemas in APEX_ANALYTICS:
 
-1. **Raw Layer (APEX_RAW):** Source-declared tables (shopify, marketing, ga4, eference) governed by explicit source freshness and schema contracts (_src_*.yml).
-2. **Staging Layer (DEV — Views):** 8 source-aligned models (stg_*) enforcing clean naming, currency parsing (egexp_replace + 	ry_to_number(..., 18, 2)), date-key casting (YYYYMMDD), deterministic channel mapping (CHAN-01–CHAN-06), and SHA-256 email hashing.
+1. **Raw Layer (APEX_RAW):** Source-declared tables (shopify, marketing, ga4, 
+eference) governed by explicit source freshness and schema contracts (_src_*.yml).
+2. **Staging Layer (DEV — Views):** 8 source-aligned models (stg_*) enforcing clean naming, currency parsing (
+egexp_replace + 	ry_to_number(..., 18, 2)), date-key casting (YYYYMMDD), deterministic channel mapping (CHAN-01–CHAN-06), and SHA-256 email hashing.
 3. **Seed & Intermediate Layer (DEV — Views):**
    * dditional_channels (dbt Seed): Version-controlled lookup for non-paid channels (CHAN-04 Google Organic, CHAN-05 Direct, CHAN-06 Other/Referral).
    * int_channels__combined: Conformed 6-channel master lookup unioning paid and organic/direct channels.
@@ -98,17 +103,18 @@ The pipeline ingests raw Shopify orders, multi-platform paid ad performance (Met
 ## Data Quality & Testing Suite (95 Automated Checks)
 
 Every dbt build executes **90 generic schema tests** (unique, 
-ot_null, ccepted_values, and cross-table elationships foreign keys) plus **5 custom business-logic singular tests** (	ests/):
+ot_null, accepted_values, and cross-table 
+elationships foreign keys) plus **5 custom business-logic singular tests** (	ests/):
 
 | Test File | Business Invariant Enforced |
 | :--- | :--- |
-| ssert_fact_sales_net_amount_math.sql | Verifies 
+| _fact_sales_net_amount_math.sql | Verifies 
 et_amount = round(gross_amount - discount_amount, 2), 
 et_amount >= 0, and quantity > 0. |
-| ssert_no_negative_marketing_metrics.sql | Enforces non-negative ad spend, impressions, and clicks, plus clicks <= impressions. |
-| ssert_ga4_funnel_consistency.sql | Enforces non-negative sessions/users and tc <= sessions. |
-| ssert_dim_customers_pii_isolated.sql | Queries INFORMATION_SCHEMA.COLUMNS to verify email and encoded_customer_email never leak into dim_customers. |
-| ssert_customer_ltv_reconciles.sql | Reconciles dim_customers lifetime spend and order counts 1:1 against act_sales_line_items. |
+| _no_negative_marketing_metrics.sql | Enforces non-negative ad spend, impressions, and clicks, plus clicks <= impressions. |
+| _ga4_funnel_consistency.sql | Enforces non-negative sessions/users and tc <= sessions. |
+| _dim_customers_pii_isolated.sql | Queries INFORMATION_SCHEMA.COLUMNS to verify email and encoded_customer_email never leak into dim_customers. |
+| _customer_ltv_reconciles.sql | Reconciles dim_customers lifetime spend and order counts 1:1 against act_sales_line_items. |
 
 ---
 
@@ -132,7 +138,7 @@ umber(18, 2) casting. |
 
 ## How to Run
 
-`ash
+`bash
 # Install dbt packages (dbt_utils)
 dbt deps
 
