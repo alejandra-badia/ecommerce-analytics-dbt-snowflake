@@ -72,6 +72,9 @@ Cross-mart reconciliation (`analyses/reconcile_powerbi_kpis.sql`) verified exact
 | **Total GA4 Sessions** | `1,764,813` | `1,764,813` | Exact parity across all 6 channels. |
 | **Active Customers** | `900` | `900` | Exact parity (`CUST-00001`–`CUST-00900`). |
 
+**Snowsight KPI Reconciliation Query Results**
+![Snowsight KPI Reconciliation Query Results](docs/images/snowflake_kpi_reconciliation.png)
+
 ---
 
 ## 6. Power BI Migration & Zero-Regression Report Parity
@@ -80,6 +83,7 @@ Rather than rebuilding the reporting layer from scratch, the existing `.pbix` se
 
 * **Zero Visual or DAX Rework:** Swapping the Power Query source layer retired all legacy CSV ingestion and Power Query transformation steps while keeping **100% of existing star/galaxy relationships, DAX measures, slicers, and executive report pages** intact.
 * **Offline Snapshot Resilience:** Loading `DEV_MARTS` in **Import Mode** caches the complete dimensional model inside the `.pbix` VertiPaq engine, keeping all interactive pages fully functional offline.
+* **Power BI Artifact:** [powerbi/Apex_Gear_Executive_Report_Snowflake.pbix](powerbi/Apex_Gear_Executive_Report_Snowflake.pbix)
 
 | Snowflake-Backed Star / Galaxy Model | Page 1 — Executive Overview |
 | :---: | :---: |
