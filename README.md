@@ -83,7 +83,8 @@ Rather than rebuilding the reporting layer from scratch, the existing `.pbix` se
 
 * **Zero Visual or DAX Rework:** Swapping the Power Query source layer retired all legacy CSV ingestion and Power Query transformation steps while keeping **100% of existing star/galaxy relationships, DAX measures, slicers, and executive report pages** intact.
 * **Offline Snapshot Resilience:** Loading `DEV_MARTS` in **Import Mode** caches the complete dimensional model inside the `.pbix` VertiPaq engine, keeping all interactive pages fully functional offline.
-* **Power BI Artifact:** [powerbi/Apex_Gear_Executive_Report_Snowflake.pbix](powerbi/Apex_Gear_Executive_Report_Snowflake.pbix)
+* **Power BI Artifact:** [power_bi/marketing_analytics_engine_snowflake.pbix](powerbi/)
+
 
 | Snowflake-Backed Star / Galaxy Model | Report Page 1 — Executive Overview |
 | :---: | :---: |
