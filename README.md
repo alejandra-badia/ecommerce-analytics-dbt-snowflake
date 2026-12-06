@@ -4,7 +4,7 @@ End-to-end migration of an executive Power BI e-commerce and paid-media reportin
 
 ---
 
-## Architecture & Data Lineage
+## 1. Architecture & Data Lineage
 
 The pipeline ingests raw Shopify orders, multi-platform paid ad performance (Meta Ads, Google Ads, TikTok Ads), Google Analytics 4 (GA4) funnel telemetry, and reference dimensions from `APEX_RAW` into layered schemas in `APEX_ANALYTICS`:
 
@@ -21,7 +21,30 @@ The pipeline ingests raw Shopify orders, multi-platform paid ad performance (Met
 
 ---
 
-## Data Quality & Testing Suite (95 Automated Checks)
+## 2. Snowflake Infrastructure & Least-Privilege RBAC
+
+The warehouse environment is isolated into raw ingestion (`APEX_RAW`) and analytics (`APEX_ANALYTICS`) databases, governed by a dedicated `TRANSFORMER_ROLE` with read-only source access and an auto-suspending `XSMALL` compute warehouse (`TRANSFORMING`, 60-second auto-suspend). Full reproducible DDL and RBAC scripts are documented in [`snowflake_setup/`](snowflake_setup/).
+
+| Raw Ingestion Layer (`APEX_RAW`) | Analytics & Kimball Marts Layer (`APEX_ANALYTICS`) |
+| :---: | :---: |
+| ![Snowflake Raw Database Explorer](docs/images/snowflake_database_explorer_raw.png) | ![Snowflake Analytics Database Explorer](docs/images/snowflake_database_explorer_analytics.png) |
+| *Four isolated source schemas (`SHOPIFY`, `MARKETING`, `GA4`, `REFERENCE`) storing typed raw tables.* | *dbt-managed `DEV` staging/intermediate views and `DEV_MARTS` Kimball star/galaxy tables.* |
+
+---
+
+## 3. dbt Transformation Lineage & Quality Assurance
+
+The dbt project (`apex_gear`) follows a modular three-layer architecture:
+* **Staging (`stg_*`):** Standardizes column naming, parses currency strings, enforces explicit decimal/integer casting (`NUMBER(18,2)`), and applies source freshness and schema checks.
+* **Intermediate (`int_*`):** Resolves cross-channel attribution mappings (combining `additional_channels` seed logic), normalizes order line-item grains (`order_id`, `line_item_seq`), and isolates business logic.
+* **Marts (`dim_*`, `fact_*`):** Materializes 4 conformed dimensions (`dim_calendar`, `dim_channels`, `dim_customers`, `dim_products`) and 3 fact tables (`fact_sales_line_items`, `fact_marketing_performance`, `fact_web_traffic`).
+
+![End-to-End dbt Lineage DAG](docs/images/dbt_lineage_dag.png)
+*(Interactive Mermaid source available at [`docs/lineage_dag.mmd`](docs/lineage_dag.mmd).)*
+
+---
+
+## 4. Data Quality & Testing Suite (95 Automated Checks)
 
 Every `dbt build` executes **90 generic schema tests** (`unique`, `not_null`, `accepted_values`, and cross-table `relationships` foreign keys) plus **5 custom business-logic singular tests** (`tests/`):
 
@@ -35,7 +58,7 @@ Every `dbt build` executes **90 generic schema tests** (`unique`, `not_null`, `a
 
 ---
 
-## Warehouse-to-BI KPI Reconciliation
+## 5. Warehouse-to-BI KPI Reconciliation
 
 Cross-mart reconciliation (`analyses/reconcile_powerbi_kpis.sql`) verified exact numeric parity between the migrated Snowflake warehouse and legacy Power BI DAX KPIs—and uncovered an upstream schema-inference bug in Power Query (`{"Discount Amount", Int64.Type}`) that had rounded fractional discounts to whole dollars (`$36,004.00` vs. true `$35,995.21`):
 
@@ -52,27 +75,16 @@ Cross-mart reconciliation (`analyses/reconcile_powerbi_kpis.sql`) verified exact
 
 ---
 
-## Power BI Migration & Zero-Regression Report Parity
+## 6. Power BI Migration & Zero-Regression Report Parity
 
-Rather than rebuilding the reporting layer from scratch, the existing .pbix semantic model was re-pointed directly to APEX_ANALYTICS.DEV_MARTS via the native Snowflake connector in Import Mode (using Table.TransformColumnNames(..., Text.Lower) at the Power Query boundary to preserve lowercase schema contracts).
+Rather than rebuilding the reporting layer from scratch, the existing `.pbix` semantic model from the original [E-Commerce Marketing BI Engine](https://github.com/alejandra-badia/ecommerce-marketing-bi-engine) project was re-pointed directly to `APEX_ANALYTICS.DEV_MARTS` via the native Snowflake connector in **Import Mode** (using `Table.TransformColumnNames(..., Text.Lower)` at the Power Query boundary to preserve lowercase schema contracts).
 
-Zero Visual or DAX Rework: Swapping the Power Query source layer retired all legacy CSV ingestion and Power Query transformation steps while keeping 100% of existing star/galaxy relationships, DAX measures, slicers, and executive report pages intact.
+* **Zero Visual or DAX Rework:** Swapping the Power Query source layer retired all legacy CSV ingestion and Power Query transformation steps while keeping **100% of existing star/galaxy relationships, DAX measures, slicers, and executive report pages** intact.
+* **Offline Snapshot Resilience:** Loading `DEV_MARTS` in **Import Mode** caches the complete dimensional model inside the `.pbix` VertiPaq engine, keeping all interactive pages fully functional offline.
 
-Offline Snapshot Resilience: Loading DEV_MARTS in Import Mode caches the complete dimensional model inside the .pbix VertiPaq engine, keeping all interactive pages fully functional offline.
+| Snowflake-Backed Star / Galaxy Model | Executive Performance & Attribution Report |
+| :---: | :---: |
+| ![Power BI Snowflake Model View](docs/images/powerbi_snowflake_model.png) | ![Power BI Executive Overview Report](docs/images/powerbi_executive_overview.png) |
+| *7 Kimball mart tables (`DEV_MARTS`) connected in Import Mode with legacy CSV staging removed.* | *Existing executive KPI cards, revenue trends, and channel attribution matrixes running on Snowflake.* |
 
----
-
-## How to Run
-
-```bash
-# Install dbt packages (dbt_utils)
-dbt deps
-
-# Build seeds, staging views, intermediate views, mart tables, and run all 95 tests
-dbt build
-
-# Execute the cross-mart KPI reconciliation query
-dbt show --select reconcile_powerbi_kpis
-
-# Generate and view interactive lineage documentation
-dbt docs generate && dbt docs serve
+![Power BI Channel & Marketing Attribution Page](docs/images/powerbi_channel_attribution.png)
