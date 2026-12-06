@@ -1,4 +1,3 @@
-$readme = @"
 # Apex Gear — E-Commerce & Marketing Analytics Engineering Pipeline (dbt + Snowflake)
 
 End-to-end migration of an executive Power BI e-commerce and paid-media reporting engine into a governed, modular **Kimball dimensional warehouse** built with **dbt Core (v1.13)** and **Snowflake**.
