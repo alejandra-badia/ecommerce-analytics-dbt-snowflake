@@ -85,12 +85,12 @@ Rather than rebuilding the reporting layer from scratch, the existing `.pbix` se
 * **Offline Snapshot Resilience:** Loading `DEV_MARTS` in **Import Mode** caches the complete dimensional model inside the `.pbix` VertiPaq engine, keeping all interactive pages fully functional offline.
 * **Power BI Artifact:** [powerbi/Apex_Gear_Executive_Report_Snowflake.pbix](powerbi/Apex_Gear_Executive_Report_Snowflake.pbix)
 
-| Snowflake-Backed Star / Galaxy Model | Page 1 — Executive Overview |
+| Snowflake-Backed Star / Galaxy Model | Report Page 1 — Executive Overview |
 | :---: | :---: |
 | ![Power BI Snowflake Model View](docs/images/powerbi_snowflake_model.png) | ![Power BI Page 1 Executive Overview](docs/images/powerbi_page1_executive_overview.png) |
 | *7 Kimball mart tables (`DEV_MARTS`) connected in Import Mode with legacy CSV staging removed.* | *Executive KPI cards, revenue trends, and marketing performance running on Snowflake.* |
 
-| Page 2 — Marketing & Channel Attribution | Page 3 — Product & Funnel Performance |
+| Report Page 2 — Marketing & Channel Attribution | Report Page 3 — Product & Funnel Performance |
 | :---: | :---: |
 | ![Power BI Page 2 Paid Acquisition & Funnel](docs/images/powerbi_page2_acquisition_funnel.png) | ![Power BI Page 3 Cohort & Product Performance](docs/images/powerbi_page3_cohort_product.png) |
 | *Paid channel efficiency, ROAS, and ad spend attribution matrixes.* | *Product category mix and customer behavior breakdowns.* |
