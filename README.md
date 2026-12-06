@@ -40,7 +40,6 @@ The dbt project (`apex_gear`) follows a modular three-layer architecture:
 * **Marts (`dim_*`, `fact_*`):** Materializes 4 conformed dimensions (`dim_calendar`, `dim_channels`, `dim_customers`, `dim_products`) and 3 fact tables (`fact_sales_line_items`, `fact_marketing_performance`, `fact_web_traffic`).
 
 ![End-to-End dbt Lineage DAG](docs/images/dbt_lineage_dag.png)
-*(Interactive Mermaid source available at [`docs/lineage_dag.mmd`](docs/lineage_dag.mmd).)*
 
 ---
 
@@ -82,9 +81,12 @@ Rather than rebuilding the reporting layer from scratch, the existing `.pbix` se
 * **Zero Visual or DAX Rework:** Swapping the Power Query source layer retired all legacy CSV ingestion and Power Query transformation steps while keeping **100% of existing star/galaxy relationships, DAX measures, slicers, and executive report pages** intact.
 * **Offline Snapshot Resilience:** Loading `DEV_MARTS` in **Import Mode** caches the complete dimensional model inside the `.pbix` VertiPaq engine, keeping all interactive pages fully functional offline.
 
-| Snowflake-Backed Star / Galaxy Model | Executive Performance & Attribution Report |
+| Snowflake-Backed Star / Galaxy Model | Page 1 — Executive Overview |
 | :---: | :---: |
-| ![Power BI Snowflake Model View](docs/images/powerbi_snowflake_model.png) | ![Power BI Executive Overview Report](docs/images/powerbi_executive_overview.png) |
-| *7 Kimball mart tables (`DEV_MARTS`) connected in Import Mode with legacy CSV staging removed.* | *Existing executive KPI cards, revenue trends, and channel attribution matrixes running on Snowflake.* |
+| ![Power BI Snowflake Model View](docs/images/powerbi_snowflake_model.png) | ![Power BI Page 1 Executive Overview](docs/images/powerbi_page1_executive_overview.png) |
+| *7 Kimball mart tables (`DEV_MARTS`) connected in Import Mode with legacy CSV staging removed.* | *Executive KPI cards, revenue trends, and order performance running on Snowflake.* |
 
-![Power BI Channel & Marketing Attribution Page](docs/images/powerbi_channel_attribution.png)
+| Page 2 — Marketing & Channel Attribution | Page 3 — Product & Funnel Performance |
+| :---: | :---: |
+| ![Power BI Page 2 Paid Acquisition & Funnel](docs/images/powerbi_page2_acquisition_funnel.png) | ![Power BI Page 3 Cohort & Product Performance](docs/images/powerbi_page3_cohort_product.png) |
+| *Paid vs. organic channel efficiency, ROAS, and ad spend attribution matrixes.* | *Product category mix, conversion funnel, and customer behavior breakdowns.* |
