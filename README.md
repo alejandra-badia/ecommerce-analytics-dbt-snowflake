@@ -85,7 +85,6 @@ Rather than rebuilding the reporting layer from scratch, the existing `.pbix` se
 * **Offline Snapshot Resilience:** Loading `DEV_MARTS` in **Import Mode** caches the complete dimensional model inside the `.pbix` VertiPaq engine, keeping all interactive pages fully functional offline.
 * **Power BI Artifact:** [power_bi/marketing_analytics_engine_snowflake.pbix](power_bi)
 
-
 | Snowflake-Backed Star / Galaxy Model | Report Page 1 — Executive Overview |
 | :---: | :---: |
 | ![Power BI Snowflake Model View](docs/images/powerbi_snowflake_model.png) | ![Power BI Page 1 Executive Overview](docs/images/powerbi_page1_executive_overview.png) |
