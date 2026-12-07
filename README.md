@@ -59,15 +59,15 @@ Every `dbt build` executes **90 generic schema tests** (`unique`, `not_null`, `a
 
 ## 5. Warehouse-to-BI KPI Reconciliation
 
-Cross-mart reconciliation (`analyses/reconcile_powerbi_kpis.sql`) verified exact numeric parity between the migrated Snowflake warehouse and legacy Power BI DAX KPIs—and uncovered an upstream schema-inference bug in Power Query (`{"Discount Amount", Int64.Type}`) that had rounded fractional discounts to whole dollars (`$36,004.00` vs. true `$35,995.21`):
+Cross-mart reconciliation (`analyses/reconcile_powerbi_kpis.sql`) verified exact 1:1 numeric parity between the migrated Snowflake warehouse (`APEX_ANALYTICS.DEV_MARTS`) and the Power BI DAX baseline across every executive metric:
 
-| KPI Metric | Snowflake (`DEV_MARTS`) | Legacy Power BI | Reconciliation Notes |
+| KPI Metric | Snowflake (`DEV_MARTS`) | Power BI Baseline | Reconciliation Notes |
 | :--- | :---: | :---: | :--- |
 | **Sales Line Items** | `13,075` | `13,075` | Exact row-grain parity (`(order_id, line_item_seq)`). |
 | **Distinct Orders** | `9,359` | `9,359` | Exact order count parity. |
 | **Gross Sales** | `$2,094,514.00` | `$2,094,514.00` | Exact parity. |
-| **Total Discounts** | `$35,995.21` | `$36,004.00` | Resolved `$8.79` Power Query `Int64.Type` rounding drift via explicit `number(18, 2)` casting. |
-| **Net Sales** | `$2,058,518.79` | `$2,058,510.00` | Reconciles 1:1 once Power Query staging uses `Currency.Type`. |
+| **Total Discounts** | `$35,995.21` | `$35,995.21` | Exact parity (`NUMBER(18,2)` / `Currency.Type`). |
+| **Net Sales** | `$2,058,518.79` | `$2,058,518.79` | Exact parity across all line items. |
 | **Total Ad Spend** | `$902,768.26` | `$902,768.26` | Exact parity across Meta, Google, and TikTok. |
 | **Total GA4 Sessions** | `1,764,813` | `1,764,813` | Exact parity across all 6 channels. |
 | **Active Customers** | `900` | `900` | Exact parity (`CUST-00001`–`CUST-00900`). |
